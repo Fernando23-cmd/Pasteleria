@@ -1,0 +1,108 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.Producto>
+
+@{
+    ViewData["Title"] = "Categoría";
+    Layout = "_Layout";
+    var categorias = (string[])ViewBag.Categorias;
+    var conteo = (Dictionary<string, int>)ViewBag.ConteoCategorias;
+    string? categoriaSel = ViewBag.CategoriaSeleccionada;
+}
+
+<section class="de-section">
+    <div class="container">
+        <h2 class="de-section-title">Nuestros Productos</h2>
+
+        <div class="row g-4">
+            <!-- SIDEBAR -->
+            <div class="col-lg-3">
+                <div class="de-filtro-card mb-4">
+                    <h6>Buscar</h6>
+                    <form asp-action="Index" method="get" class="d-flex gap-2">
+                        <input type="hidden" name="categoria" value="@categoriaSel" />
+                        <input type="text" name="busqueda" value="@ViewBag.Busqueda" class="form-control form-control-sm" placeholder="Buscar producto..." />
+                        <button class="btn btn-sm btn-de-primary"><i class="bi bi-search"></i></button>
+                    </form>
+                </div>
+
+                <div class="de-filtro-card mb-4">
+                    <h6>Precio</h6>
+                    <form asp-action="Index" method="get" class="d-flex gap-2 align-items-center">
+                        <input type="hidden" name="categoria" value="@categoriaSel" />
+                        <input type="hidden" name="busqueda" value="@ViewBag.Busqueda" />
+                        <input type="number" name="precioMin" value="@ViewBag.PrecioMin" class="form-control form-control-sm" placeholder="Mín" />
+                        <span>-</span>
+                        <input type="number" name="precioMax" value="@ViewBag.PrecioMax" class="form-control form-control-sm" placeholder="Máx" />
+                        <button class="btn btn-sm btn-de-primary">Ir</button>
+                    </form>
+                </div>
+
+                <div class="de-filtro-card">
+                    <h6>Categorías</h6>
+                    <ul class="de-filtro-categorias">
+                        <li class="@(categoriaSel == null ? "activo" : "")">
+                            <a asp-action="Index">Todas <span>(@conteo.Values.Sum())</span></a>
+                        </li>
+                        @foreach (var cat in categorias)
+                        {
+                            <li class="@(categoriaSel == cat ? "activo" : "")">
+                                <a asp-action="Index" asp-route-categoria="@cat">@cat <span>(@conteo[cat])</span></a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <!-- GRID DE PRODUCTOS -->
+            <div class="col-lg-9">
+                @if (!Model.Any())
+                {
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-emoji-frown" style="font-size:2rem;"></i>
+                        <p class="mt-3">No se encontraron productos con esos filtros.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="row g-4">
+                        @foreach (var p in Model)
+                        {
+                            <div class="col-md-4 col-sm-6">
+                                <div class="de-product-card">
+                                    @if (p.TieneOferta)
+                                    {
+                                        <span class="de-tag de-tag-oferta">-@p.PorcentajeDescuento%</span>
+                                    }
+                                    else if (p.Destacado)
+                                    {
+                                        <span class="de-tag de-tag-nuevo">Destacado</span>
+                                    }
+
+                                    <a asp-action="Detalle" asp-route-id="@p.IdProducto">
+                                        <img src="~/@p.ImagenUrl" alt="@p.Nombre" />
+                                    </a>
+
+                                    <div class="cuerpo">
+                                        <span class="categoria">@p.Categoria</span>
+                                        <h6><a asp-action="Detalle" asp-route-id="@p.IdProducto">@p.Nombre</a></h6>
+
+                                        @if (p.TieneOferta)
+                                        {
+                                            <div>
+                                                <span class="precio-tachado">S/ @p.Precio.ToString("0.00")</span>
+                                                <span class="precio">S/ @p.PrecioFinal.ToString("0.00")</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="precio">S/ @p.Precio.ToString("0.00")</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

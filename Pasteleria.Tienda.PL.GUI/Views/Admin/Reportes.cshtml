@@ -1,0 +1,87 @@
+﻿@{
+    Layout = "_AdminLayout";
+    var topProductos = (List<(string NombreProducto, int CantidadVendida, decimal TotalVendido)>)ViewBag.TopProductos;
+    var porCategoria = ViewBag.ProductosPorCategoria;
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div>
+                <span>Ventas totales (no canceladas)</span>
+                <h3>S/ @(((decimal)ViewBag.VentasTotales).ToString("0.00"))</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div>
+                <span>Pedidos registrados</span>
+                <h3>@ViewBag.PedidosRegistrados</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div>
+                <span>Ticket promedio</span>
+                <h3>S/ @(((decimal)ViewBag.TicketPromedio).ToString("0.00"))</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="admin-panel">
+            <h6><i class="bi bi-fire"></i> Productos más vendidos</h6>
+
+            @if (!topProductos.Any())
+            {
+                <p class="text-muted mb-0">Todavía no hay ventas registradas.</p>
+            }
+            else
+            {
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Producto</th>
+                            <th>Unidades</th>
+                            <th>Total vendido</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int puesto = 1;
+                        }
+                        @foreach (var p in topProductos)
+                        {
+                            <tr>
+                                <td><span class="numero-puesto">@puesto</span></td>
+                                <td>@p.NombreProducto</td>
+                                <td>@p.CantidadVendida</td>
+                                <td class="fw-bold" style="color:var(--coral);">S/ @p.TotalVendido.ToString("0.00")</td>
+                            </tr>
+                            puesto++;
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="admin-panel">
+            <h6><i class="bi bi-layers"></i> Productos por categoría</h6>
+
+            @foreach (var item in porCategoria)
+            {
+                <div class="fila-detalle">
+                    <span>@item.Categoria</span>
+                    <strong style="color:var(--coral);">@item.Cantidad</strong>
+                </div>
+            }
+        </div>
+    </div>
+</div>

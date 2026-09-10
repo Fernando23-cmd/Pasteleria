@@ -1,0 +1,74 @@
+﻿@model Pasteleria.Tienda.Domain.BL.BE.Entities.Producto
+
+@{
+    Layout = "_AdminLayout";
+    var categorias = (string[])ViewBag.Categorias;
+}
+
+<div class="admin-panel" style="max-width:700px;">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@error.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <form asp-action="CrearProducto" method="post" enctype="multipart/form-data">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="de-label-mini">Nombre</label>
+                <input asp-for="Nombre" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label class="de-label-mini">Categoría</label>
+                <select asp-for="Categoria" class="form-select" required>
+                    <option value="">Selecciona...</option>
+                    @foreach (var cat in categorias)
+                    {
+                        <option value="@cat">@cat</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label class="de-label-mini">Descripción</label>
+                <textarea asp-for="Descripcion" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="col-md-4">
+                <label class="de-label-mini">Precio (S/)</label>
+                <input asp-for="Precio" type="number" step="0.01" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="de-label-mini">Precio en oferta (opcional)</label>
+                <input asp-for="PrecioOferta" type="number" step="0.01" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="de-label-mini">Stock</label>
+                <input asp-for="Stock" type="number" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-check mt-4">
+                    <input asp-for="Destacado" type="checkbox" class="form-check-input" />
+                    <label class="form-check-label" asp-for="Destacado">Producto destacado</label>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label class="de-label-mini">Imagen del producto</label>
+                <input type="file" name="imagen" accept="image/*" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="d-flex gap-3 mt-4">
+            <a asp-action="Productos" class="btn btn-de-outline">Cancelar</a>
+            <button type="submit" class="btn btn-de-primary">
+                <i class="bi bi-save"></i> Guardar producto
+            </button>
+        </div>
+    </form>
+</div>

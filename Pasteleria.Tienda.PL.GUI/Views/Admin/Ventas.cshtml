@@ -1,0 +1,40 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.Pedido>
+
+@{
+    Layout = "_AdminLayout";
+    var nombres = (Dictionary<int, string>)ViewBag.NombresClientes;
+}
+
+<div class="admin-panel">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Pago</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                var nombreCliente = nombres.TryGetValue(p.IdUsuario, out var n) ? n : "—";
+
+                <tr>
+                    <td>#@p.IdPedido</td>
+                    <td>@nombreCliente</td>
+                    <td>@p.FechaPedido.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@p.MetodoPago?.ToUpper()</td>
+                    <td class="fw-bold" style="color:var(--coral);">S/ @p.Total.ToString("0.00")</td>
+                    <td><span class="badge-estado-ped estado-@p.Estado.ToLower()">@p.Estado.ToUpper()</span></td>
+                    <td>
+                        <a asp-action="DetallePedido" asp-route-id="@p.IdPedido" class="btn-de-mini bg-marron">Ver detalle</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

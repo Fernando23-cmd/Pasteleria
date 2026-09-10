@@ -1,0 +1,295 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.Producto>
+
+@{
+    ViewData["Title"] = "Inicio";
+    Layout = "_Layout";
+}
+
+<!-- ================= HERO ================= -->
+<section class="de-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="eyebrow">Delicioso</div>
+                <h1>Tortas y postres<br />hechos con amor</h1>
+                <p class="text-muted mb-4">
+                    En Dulce Encanto horneamos cada día tortas, postres y panes frescos,
+                    con ingredientes de calidad y mucho cariño en cada detalle.
+                </p>
+                <a asp-controller="Producto" asp-action="Index" class="btn btn-de-primary">
+                    Ver catálogo
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <img src="~/images/inicio/pastel1.jpg" alt="Torta Dulce Encanto" />
+            </div>
+        </div>
+
+        <div class="de-hero-banda">
+            <img src="~/images/inicio/pastel22.jpg" alt="Solo lo más fresco" />
+            <div class="de-hero-banda-texto">
+                <h3>Solo lo más fresco</h3>
+                <p class="mb-0">
+                    Todos nuestros productos se preparan al momento, con recetas propias<br class="d-none d-md-block" />
+                    y los ingredientes más frescos de cada día.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= LO QUE OFRECEMOS ================= -->
+<section class="de-section">
+    <div class="container">
+        <h2 class="de-section-title">Lo que ofrecemos</h2>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/Cupcake de Red velvet.jpg" alt="Cupcakes Red Velvet" />
+                    <div class="cuerpo">
+                        <h5>Cupcakes Red Velvet</h5>
+                        <p>Suaves, esponjosos y cubiertos con nuestro frosting de queso crema, perfectos para cualquier celebración.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/Torta de chocolate.jpg" alt="Tortas de Chocolate" />
+                    <div class="cuerpo">
+                        <h5>Tortas de Chocolate</h5>
+                        <p>Nuestra especialidad: capas húmedas de chocolate con un relleno cremoso que se derrite en cada bocado.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/brownie oreo.jpg" alt="Brownies de Oreo" />
+                    <div class="cuerpo">
+                        <h5>Brownies de Oreo</h5>
+                        <p>Densos, chocolatosos y con trozos crocantes de galleta Oreo en cada mordisco.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/cappuccino.jpg" alt="Bebidas Calientes" />
+                    <div class="cuerpo">
+                        <h5>Bebidas Calientes</h5>
+                        <p>Café recién preparado para acompañar cualquiera de nuestros postres, como debe ser.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/croissant de chocolate.jpg" alt="Croissants Rellenos" />
+                    <div class="cuerpo">
+                        <h5>Croissants Rellenos</h5>
+                        <p>Hojaldre mantecoso relleno de chocolate derretido, horneado fresco todas las mañanas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/dona glaseadas.jpg" alt="Donas Glaseadas" />
+                    <div class="cuerpo">
+                        <h5>Donas Glaseadas</h5>
+                        <p>Esponjosas por dentro y cubiertas con un glaseado dulce que se derrite al primer mordisco.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/galletas con chispas de chocolate.jpg" alt="Galletas Artesanales" />
+                    <div class="cuerpo">
+                        <h5>Galletas Artesanales</h5>
+                        <p>Crujientes por fuera, suaves por dentro, cargadas de chispas de chocolate en cada una.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/pan de canela.jpg" alt="Panadería Casera" />
+                    <div class="cuerpo">
+                        <h5>Panadería Casera</h5>
+                        <p>Panes horneados a diario, con el aroma y sabor de una panadería tradicional.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="de-card-ofrece">
+                    <img src="~/images/inicio/ofrecemos/pie de maracuya.jpg" alt="Pies y Tartas" />
+                    <div class="cuerpo">
+                        <h5>Pies y Tartas</h5>
+                        <p>Bases crocantes con rellenos frutales frescos, un balance perfecto entre dulce y ácido.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= POR QUE ELEGIRNOS ================= -->
+<section class="de-section" style="background:white;">
+    <div class="container">
+        <h2 class="de-section-title">¿Por qué elegirnos?</h2>
+
+        <div class="row align-items-center g-5">
+            <div class="col-lg-4">
+                <div class="de-motivo">
+                    <div class="icono"><i class="bi bi-award"></i></div>
+                    <div>
+                        <h5>Calidad garantizada</h5>
+                        <p>Usamos solo ingredientes frescos y de primera calidad en cada preparación.</p>
+                    </div>
+                </div>
+                <div class="de-motivo">
+                    <div class="icono"><i class="bi bi-truck"></i></div>
+                    <div>
+                        <h5>Entrega a domicilio</h5>
+                        <p>Llevamos tu pedido hasta la puerta de tu casa, fresco y a tiempo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <img src="~/images/inicio/elegirnos/elegirnos.jpg" class="de-porque-img" alt="Por qué elegirnos" />
+            </div>
+
+            <div class="col-lg-4">
+                <div class="de-motivo">
+                    <div class="icono"><i class="bi bi-cake2"></i></div>
+                    <div>
+                        <h5>Pedidos personalizados</h5>
+                        <p>Diseñamos tortas a medida para cumpleaños, bodas y toda ocasión especial.</p>
+                    </div>
+                </div>
+                <div class="de-motivo">
+                    <div class="icono"><i class="bi bi-credit-card"></i></div>
+                    <div>
+                        <h5>Pago seguro</h5>
+                        <p>Aceptamos tarjeta, Yape/Plin y pago contraentrega, como prefieras.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SOBRE NOSOTROS ================= -->
+<section class="de-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="~/images/inicio/nosotros/nosotros.jpg" class="de-nosotros-img" alt="Nuestro equipo" />
+            </div>
+            <div class="col-lg-6">
+                <span class="de-nosotros-badge">Sobre nosotros</span>
+                <h2 class="mb-3" style="color:var(--marron); font-weight:700;">
+                    Horneando momentos dulces desde el primer día
+                </h2>
+                <p class="text-muted mb-4">
+                    Somos un equipo apasionado por la repostería. Cada torta, cada postre y cada
+                    pan que sale de nuestra cocina lleva dedicación y cariño, porque creemos que
+                    los mejores momentos se celebran con algo dulce.
+                </p>
+                <a asp-controller="Home" asp-action="Nosotros" class="btn btn-de-primary">
+                    Conócenos más
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TESTIMONIOS ================= -->
+<section class="de-section" style="background:white;">
+    <div class="container">
+        <h2 class="de-section-title">Testimonios</h2>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="de-testimonio">
+                    <i class="bi bi-quote"></i>
+                    <p class="cita">
+                        "La torta de chocolate que pedí para el cumpleaños de mi hija quedó
+                        espectacular, tanto en sabor como en presentación. ¡Totalmente recomendados!"
+                    </p>
+                    <div class="autor">
+                        <img src="~/images/inicio/testimonios/user-5-62x62.jpg" alt="" />
+                        <div>
+                            <strong>Renzo Aguilar</strong>
+                            <span>Cliente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="de-testimonio">
+                    <i class="bi bi-quote"></i>
+                    <p class="cita">
+                        "Pedí cupcakes para un evento de la oficina y todos preguntaron de dónde
+                        eran. La calidad y el sabor superaron mis expectativas."
+                    </p>
+                    <div class="autor">
+                        <img src="~/images/inicio/testimonios/user-6-62x62.jpg" alt="" />
+                        <div>
+                            <strong>Mariana Torres</strong>
+                            <span>Cliente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="de-testimonio">
+                    <i class="bi bi-quote"></i>
+                    <p class="cita">
+                        "El pie de maracuyá es adictivo. Ya es un clásico en mi casa cada
+                        fin de semana. La entrega siempre llega puntual."
+                    </p>
+                    <div class="autor">
+                        <img src="~/images/inicio/testimonios/user-10-62x62.jpg" alt="" />
+                        <div>
+                            <strong>Diego Fernández</strong>
+                            <span>Cliente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="de-testimonio">
+                    <i class="bi bi-quote"></i>
+                    <p class="cita">
+                        "Excelente atención y los postres siempre frescos. Mi pedido favorito
+                        es el brownie de oreo, ¡no puedo dejar de pedirlo!"
+                    </p>
+                    <div class="autor">
+                        <img src="~/images/inicio/testimonios/user-11-62x62.jpg" alt="" />
+                        <div>
+                            <strong>Lucía Ramírez</strong>
+                            <span>Cliente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= BANNER PROMO FINAL ================= -->
+<section class="de-section">
+    <div class="de-promo">
+        <div class="de-promo-img">
+            <img src="~/images/inicio/promo/promo.jpg" alt="Promoción Dulce Encanto" />
+        </div>
+        <div class="de-promo-texto">
+            <h2>Por apertura, 3x2 en tajadas</h2>
+            <p>
+                Celebra con nosotros el lanzamiento de Dulce Encanto: lleva 3 tajadas de tu
+                sabor favorito y paga solo 2. Válido por tiempo limitado.
+            </p>
+            <a asp-controller="Producto" asp-action="Index" class="btn btn-de-primary">
+                Ver productos en oferta
+            </a>
+        </div>
+    </div>
+</section>

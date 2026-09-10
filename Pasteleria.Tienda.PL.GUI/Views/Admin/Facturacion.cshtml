@@ -1,0 +1,64 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.Pedido>
+
+@{
+    Layout = "_AdminLayout";
+    var nombres = (Dictionary<int, string>)ViewBag.NombresClientes;
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div>
+                <span>Total facturado</span>
+                <h3>S/ @(((decimal)ViewBag.TotalFacturado).ToString("0.00"))</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div>
+                <span>Comprobantes emitidos</span>
+                <h3>@ViewBag.ComprobantesEmitidos</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div>
+                <span>Pagos con contraentrega pendientes</span>
+                <h3>@ViewBag.ContraentregaPendientes</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-panel">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>N° Comprobante</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Forma de pago</th>
+                <th>Monto</th>
+                <th>Estado de pago</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                var nombreCliente = nombres.TryGetValue(p.IdUsuario, out var n) ? n : "—";
+                var pagado = p.Estado == "Pagado" || p.Estado == "Enviado" || p.Estado == "Entregado";
+
+                <tr>
+                    <td>B@(p.IdPedido.ToString("D6"))</td>
+                    <td>@nombreCliente</td>
+                    <td>@p.FechaPedido.ToString("dd/MM/yyyy")</td>
+                    <td>@p.MetodoPago</td>
+                    <td class="fw-bold" style="color:var(--coral);">S/ @p.Total.ToString("0.00")</td>
+                    <td><span class="badge-estado @(pagado ? "badge-activo" : "badge-inactivo")">@(pagado ? "Pagado" : "Pendiente")</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

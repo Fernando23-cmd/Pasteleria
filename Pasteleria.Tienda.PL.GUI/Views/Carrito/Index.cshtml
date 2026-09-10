@@ -1,0 +1,91 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.CarritoItem>
+
+@{
+    ViewData["Title"] = "Mi Carrito";
+    Layout = "_Layout";
+    decimal subtotal = Model.Sum(i => i.Subtotal);
+}
+
+<section class="de-section">
+    <div class="container">
+        <h2 class="mb-4" style="color:var(--marron); font-weight:700;">
+            <i class="bi bi-basket3"></i> Mi Carrito (@Model.Sum(i => i.Cantidad))
+        </h2>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-basket3" style="font-size:3rem; color:var(--rosado);"></i>
+                <p class="text-muted mt-3">Tu carrito está vacío.</p>
+                <a asp-controller="Producto" asp-action="Index" class="btn btn-de-primary mt-2">Ver catálogo</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                <!-- ITEMS -->
+                <div class="col-lg-8">
+                    @foreach (var item in Model)
+                    {
+                        <div class="de-carrito-item">
+                            <img src="~/@item.ImagenUrl" alt="@item.NombreProducto" />
+
+                            <div class="info">
+                                <h6>@item.NombreProducto</h6>
+                                @if (!string.IsNullOrEmpty(item.NombrePresentacion))
+                                {
+                                    <span class="detalle">Presentación: @item.NombrePresentacion</span>
+                                }
+                                <div class="precio">S/ @item.PrecioUnitario.ToString("0.00")</div>
+                            </div>
+
+                            <form asp-action="ActualizarCantidad" method="post" class="de-cantidad-form">
+                                <input type="hidden" name="clave" value="@item.Clave" />
+                                <div class="de-cantidad">
+                                    <button type="submit" name="cantidad" value="@(item.Cantidad - 1)">-</button>
+                                    <input type="text" value="@item.Cantidad" readonly />
+                                    <button type="submit" name="cantidad" value="@(item.Cantidad + 1)">+</button>
+                                </div>
+                            </form>
+
+                            <form asp-action="Eliminar" method="post">
+                                <input type="hidden" name="clave" value="@item.Clave" />
+                                <button type="submit" class="de-btn-eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+
+                <!-- RESUMEN -->
+                <div class="col-lg-4">
+                    <div class="de-resumen">
+                        <h5>Resumen del pedido</h5>
+
+                        <div class="linea">
+                            <span>Subtotal</span>
+                            <span>S/ @subtotal.ToString("0.00")</span>
+                        </div>
+                        <div class="linea">
+                            <span>Envío</span>
+                            <span>Gratis</span>
+                        </div>
+                        <hr />
+                        <div class="linea total">
+                            <span>Total</span>
+                            <span>S/ @subtotal.ToString("0.00")</span>
+                        </div>
+
+                        <a asp-controller="Checkout" asp-action="Index" class="btn btn-de-primary w-100 mt-3">
+                            Ir a pagar
+                        </a>
+                        <a asp-controller="Producto" asp-action="Index" class="d-block text-center mt-3 de-seguir-comprando">
+                            Seguir comprando
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

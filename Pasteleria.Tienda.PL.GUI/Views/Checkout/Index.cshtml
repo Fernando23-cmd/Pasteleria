@@ -1,0 +1,253 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.CarritoItem>
+@using Pasteleria.Tienda.Domain.BL.BE.Entities
+
+@{
+    ViewData["Title"] = "Checkout";
+    Layout = "_Layout";
+    var direcciones = (List<Direccion>)ViewBag.Direcciones;
+    decimal subtotal = Model.Sum(i => i.Subtotal);
+}
+
+<section class="de-section">
+    <div class="container">
+        <form asp-action="Confirmar" method="post">
+            <div class="row g-4">
+                <div class="col-lg-8">
+
+                    <!-- DIRECCIÓN -->
+                    <div class="de-checkout-card mb-4">
+                        <h5><i class="bi bi-geo-alt"></i> Dirección de entrega</h5>
+
+                        @if (direcciones.Any())
+                        {
+                            @foreach (var d in direcciones)
+                            {
+                                <label class="de-radio-card">
+                                    <input type="radio" name="idDireccion" value="@d.IdDireccion" checked="@(d.Predeterminada ? "checked" : null)" />
+                                    <div>
+                                        <strong>@d.Calle</strong> <span class="de-tag-etiqueta">@d.Etiqueta</span>
+                                        <p class="mb-0">@d.DireccionCompleta</p>
+                                        @if (!string.IsNullOrEmpty(d.Telefono))
+                                        {
+                                            <span class="ref">Tel: @d.Telefono</span>
+                                        }
+                                    </div>
+                                </label>
+                            }
+                        }
+
+                        <label class="de-radio-card" id="cardNuevaDireccion">
+                            <input type="radio" name="idDireccion" value="" @(direcciones.Any() ? "" : "checked") />
+                            <div class="w-100">
+                                <strong>Usar una nueva dirección</strong>
+
+                                <div class="de-mapa-tip mt-2 mb-2">
+                                    <i class="bi bi-map"></i> Ubicar en el mapa (opcional, autocompleta los campos)
+                                </div>
+                                <div id="mapaDireccion"></div>
+                                <p class="ref mt-1">Haz clic en el mapa sobre tu dirección de entrega.</p>
+
+                                <div class="row g-2 mt-1">
+                                    <div class="col-md-6">
+                                        <label class="de-label-mini">Nombre de quien recibe</label>
+                                        <input type="text" name="nombreContacto" class="form-control form-control-sm" placeholder="Nombres y apellidos" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="de-label-mini">Teléfono</label>
+                                        <input type="text" name="telefonoContacto" class="form-control form-control-sm" placeholder="9XXXXXXXX" />
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="de-label-mini">Departamento</label>
+                                        <input type="text" name="nuevoDepartamento" id="inputDepartamento" class="form-control form-control-sm" placeholder="Lima" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="de-label-mini">Provincia</label>
+                                        <input type="text" name="nuevaProvincia" id="inputProvincia" class="form-control form-control-sm" placeholder="Lima" />
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="de-label-mini">Distrito</label>
+                                        <input type="text" name="nuevoDistrito" id="inputDistrito" class="form-control form-control-sm" placeholder="Distrito" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="de-label-mini">Etiqueta</label>
+                                        <select name="nuevaEtiqueta" class="form-select form-select-sm">
+                                            <option value="Casa">Casa</option>
+                                            <option value="Trabajo">Trabajo</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="de-label-mini">Dirección exacta</label>
+                                        <input type="text" name="nuevaCalle" id="inputCalle" class="form-control form-control-sm" placeholder="Av. / Jr. / Calle, número, dpto." />
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="de-label-mini">Referencia (opcional)</label>
+                                        <input type="text" name="nuevaReferencia" class="form-control form-control-sm" placeholder="Cerca a..." />
+                                    </div>
+
+                                    <input type="hidden" name="nuevaLatitud" id="inputLatitud" />
+                                    <input type="hidden" name="nuevaLongitud" id="inputLongitud" />
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- FORMA DE PAGO -->
+                    <div class="de-checkout-card">
+                        <h5><i class="bi bi-credit-card"></i> Forma de pago</h5>
+
+                        <label class="de-radio-card">
+                            <input type="radio" name="metodoPago" value="Tarjeta" checked />
+                            <div>
+                                <strong>Tarjeta de crédito o débito</strong>
+                                <div class="row g-2 mt-2">
+                                    <div class="col-12">
+                                        <input type="text" class="form-control form-control-sm" placeholder="0000 0000 0000 0000" />
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nombre del titular" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control form-control-sm" placeholder="MM/AA" />
+                                    </div>
+                                </div>
+                                <p class="ref mt-2 mb-0">Simulación de pago con fines de demostración. No se procesa ni almacena información real de tarjetas.</p>
+                            </div>
+                        </label>
+
+                        <label class="de-radio-card" id="cardYape">
+                            <input type="radio" name="metodoPago" value="Yape/Plin" />
+                            <div class="w-100">
+                                <strong>Yape / Plin</strong>
+
+                                <div class="de-yape-box mt-2">
+                                    <img src="~/images/inicio/qr/qr.jpeg" alt="QR Yape/Plin" />
+                                    <div>
+                                        <span class="de-yape-label">Escanea el QR o yapea manualmente a:</span>
+                                        <div class="de-yape-numero">986 072 055</div>
+                                        <span class="de-yape-nombre">Fernando Fonseca Fernandez</span>
+                                    </div>
+                                </div>
+
+                                <label class="d-block mt-2 mb-1" style="font-size:.85rem; color:var(--marron); font-weight:600;">
+                                    Código de operación (opcional)
+                                </label>
+                                <input type="text" name="codigoOperacion" class="form-control form-control-sm" placeholder="Aparece en tu comprobante de Yape/Plin" />
+
+                                <p class="ref mt-2 mb-0">Pago simulado con fines de demostración: no se verifica contra la app real de Yape/Plin.</p>
+                            </div>
+                        </label>
+
+                        <label class="de-radio-card" id="cardContraentrega">
+                            <input type="radio" name="metodoPago" value="Contraentrega" />
+                            <div>
+                                <strong>Pago contraentrega</strong>
+                                <p class="ref mb-0">Pagas en efectivo o con POS cuando recibas tu pedido.</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- RESUMEN -->
+                <div class="col-lg-4">
+                    <div class="de-resumen">
+                        <h5>Resumen de tu compra</h5>
+
+                        @foreach (var item in Model)
+                        {
+                            <div class="de-resumen-item">
+                                <img src="~/@item.ImagenUrl" alt="@item.NombreProducto" />
+                                <div class="info">
+                                    <strong>@item.NombreProducto</strong>
+                                    <span>@item.NombrePresentacion x @item.Cantidad</span>
+                                </div>
+                                <span class="precio">S/ @item.Subtotal.ToString("0.00")</span>
+                            </div>
+                        }
+
+                        <hr />
+                        <div class="linea">
+                            <span>Subtotal</span>
+                            <span>S/ @subtotal.ToString("0.00")</span>
+                        </div>
+                        <div class="linea">
+                            <span>Envío</span>
+                            <span>Gratis</span>
+                        </div>
+                        <hr />
+                        <div class="linea total">
+                            <span>Total</span>
+                            <span>S/ @subtotal.ToString("0.00")</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-de-primary w-100 mt-3">
+                            <i class="bi bi-lock"></i> Confirmar y pagar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>
+            // ---------- MAPA CON AUTOCOMPLETADO ----------
+            const mapa = L.map('mapaDireccion').setView([-9.19, -75.0152], 5); // centrado en Perú
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; colaboradores de OpenStreetMap'
+            }).addTo(mapa);
+
+            let marcador = null;
+
+                        mapa.on('click', function (e) {
+                const { lat, lng } = e.latlng;
+
+                if (marcador) mapa.removeLayer(marcador);
+                marcador = L.marker([lat, lng]).addTo(mapa);
+
+                document.getElementById('inputLatitud').value = lat;
+                document.getElementById('inputLongitud').value = lng;
+
+                document.querySelector('#cardNuevaDireccion input[type="radio"]').checked = true;
+                document.querySelectorAll('.de-radio-card').forEach(c => c.classList.remove('seleccionado'));
+                document.getElementById('cardNuevaDireccion').classList.add('seleccionado');
+
+                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        const addr = data.address || {};
+                        const calle = [addr.road, addr.house_number].filter(Boolean).join(' ');
+                        const distrito = addr.suburb || addr.city_district || addr.town || addr.village || '';
+                        const provincia = addr.county || addr.city || '';
+                        const departamento = addr.state || '';
+
+                        if (calle) document.getElementById('inputCalle').value = calle;
+                        if (distrito) document.getElementById('inputDistrito').value = distrito;
+                        if (provincia) document.getElementById('inputProvincia').value = provincia;
+                        if (departamento) document.getElementById('inputDepartamento').value = departamento;
+                    });
+            });
+
+            // ---------- RESALTAR TARJETA SELECCIONADA (dirección y pago) ----------
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function () {
+                    document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => {
+                        r.closest('.de-radio-card').classList.toggle('seleccionado', r.checked);
+                    });
+                });
+            });
+
+            // Marca la seleccionada por defecto al cargar
+            document.querySelectorAll('.de-radio-card').forEach(card => {
+                const radio = card.querySelector('input[type="radio"]');
+                if (radio && radio.checked) card.classList.add('seleccionado');
+            });
+        </script>
+    }
+</section>

@@ -1,0 +1,88 @@
+﻿@model Pasteleria.Tienda.Domain.BL.BE.Entities.Pedido
+@using Pasteleria.Tienda.Domain.BL.BE.Entities
+
+@{
+    Layout = "_AdminLayout";
+    var cliente = (Usuario?)ViewBag.Cliente;
+}
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<div class="admin-panel mb-3">
+    <h6>Cliente y entrega</h6>
+    <div class="fila-detalle"><span>Cliente</span><strong>@cliente?.Nombre (@cliente?.Correo)</strong></div>
+    <div class="fila-detalle"><span>Fecha</span><strong>@Model.FechaPedido.ToString("dd/MM/yyyy HH:mm")</strong></div>
+    <div class="fila-detalle"><span>Fecha de entrega</span><strong>@(Model.FechaEntrega?.ToString("dd/MM/yyyy") ?? "No especificada")</strong></div>
+    <div class="fila-detalle"><span>Forma de pago</span><strong>@Model.MetodoPago</strong></div>
+</div>
+
+<div class="admin-panel mb-3">
+    <h6>Productos</h6>
+    @foreach (var d in Model.Detalles)
+    {
+        <div class="d-flex align-items-center gap-3 mb-2 pb-2" style="border-bottom:1px solid #f5e5e5;">
+            <img src="~/@d.ImagenUrl" style="width:50px; height:50px; object-fit:cover; border-radius:8px;" />
+            <div class="flex-fill">
+                <strong style="color:var(--marron);">@d.NombreProducto</strong>
+                <div class="text-muted" style="font-size:.82rem;">x @d.Cantidad</div>
+            </div>
+            <span class="fw-bold" style="color:var(--coral);">S/ @d.Subtotal.ToString("0.00")</span>
+        </div>
+    }
+    <div class="fila-detalle mt-2"><span>Total</span><strong style="font-size:1.1rem; color:var(--coral);">S/ @Model.Total.ToString("0.00")</strong></div>
+</div>
+
+<div class="admin-panel mb-3">
+    <h6>Comprobante</h6>
+    <a asp-controller="Checkout" asp-action="Comprobante" asp-route-id="@Model.IdPedido" target="_blank" class="btn-de-mini bg-marron">
+        <i class="bi bi-file-earmark-text"></i> Ver / imprimir
+    </a>
+</div>
+
+<div class="admin-panel">
+    <h6>Estado del pedido</h6>
+
+    @if (!string.IsNullOrEmpty(Model.MotivoCancelacion))
+    {
+        <div class="alert alert-danger">
+            <strong>Motivo de cancelación:</strong> @Model.MotivoCancelacion
+        </div>
+    }
+
+    <form asp-action="ActualizarEstadoPedido" method="post" id="formEstado">
+        <input type="hidden" name="id" value="@Model.IdPedido" />
+
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <select name="estado" id="selectEstado" class="form-select">
+                    @foreach (var estado in new[] { "Pendiente", "Pagado", "Enviado", "Entregado", "Cancelado" })
+                    {
+                        <option value="@estado" selected="@(estado == Model.Estado ? "selected" : null)">@estado.ToUpper()</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6" id="campoMotivo" style="display:@(Model.Estado == "Cancelado" ? "block" : "none");">
+                <input type="text" name="motivoCancelacion" class="form-control" placeholder="Motivo de la cancelación" value="@Model.MotivoCancelacion" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-de-primary w-100">
+                    <i class="bi bi-save"></i> Actualizar
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        const selectEstado = document.getElementById('selectEstado');
+        const campoMotivo = document.getElementById('campoMotivo');
+
+        selectEstado.addEventListener('change', function () {
+            campoMotivo.style.display = this.value === 'Cancelado' ? 'block' : 'none';
+        });
+    </script>
+}

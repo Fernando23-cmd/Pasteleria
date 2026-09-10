@@ -1,0 +1,129 @@
+﻿@model Pasteleria.Tienda.Domain.BL.BE.Entities.Usuario
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+    Layout = "_Layout";
+}
+
+<section class="de-section">
+    <div class="container" style="max-width:700px;">
+        <h2 class="mb-2" style="color:var(--marron); font-weight:700;">
+            <i class="bi bi-person-circle"></i> Mi perfil
+        </h2>
+        <div class="de-subnav mb-4">
+            <a asp-controller="Checkout" asp-action="MisPedidos" class="de-link-mini"><i class="bi bi-receipt"></i> Mis pedidos</a>
+            <span class="sep">·</span>
+            <a asp-controller="Perfil" asp-action="MisMensajes" class="de-link-mini"><i class="bi bi-envelope"></i> Mis mensajes</a>
+        </div>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success">@TempData["Mensaje"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <!-- FOTO DE PERFIL -->
+        <div class="de-checkout-card mb-4 text-center">
+            <div class="de-foto-perfil">
+                @if (!string.IsNullOrEmpty(Model.FotoUrl))
+                {
+                    <img src="~/@Model.FotoUrl" alt="Foto de perfil" />
+                }
+                else
+                {
+                    <i class="bi bi-person-fill"></i>
+                }
+            </div>
+
+            @if (TempData["ErrorFoto"] != null)
+            {
+                <div class="alert alert-danger mt-3">@TempData["ErrorFoto"]</div>
+            }
+
+            <form asp-controller="Perfil" asp-action="SubirFoto" method="post" enctype="multipart/form-data" class="mt-3">
+                <input type="file" name="foto" accept="image/*" class="form-control form-control-sm mb-2" style="max-width:280px; margin:auto;" required />
+                <button type="submit" class="btn btn-de-primary btn-sm">
+                    <i class="bi bi-upload"></i> Subir foto
+                </button>
+            </form>
+        </div>
+
+        <!-- DATOS PERSONALES -->
+        <div class="de-checkout-card mb-4">
+            <h5><i class="bi bi-person-badge"></i> Datos personales <span class="de-tag-etiqueta">@Model.Rol.ToUpper()</span></h5>
+
+            <form asp-controller="Perfil" asp-action="GuardarDatos" method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="de-label-mini">Nombre</label>
+                        <input type="text" name="nombre" value="@Model.Nombre" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="de-label-mini">Correo</label>
+                        <input type="email" name="correo" value="@Model.Correo" class="form-control" required />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-de-outline mt-3">
+                    <i class="bi bi-save"></i> Guardar cambios
+                </button>
+            </form>
+        </div>
+
+        <!-- CAMBIAR CONTRASEÑA -->
+        <div class="de-checkout-card">
+            <h5><i class="bi bi-lock"></i> Cambiar contraseña</h5>
+
+            @if (TempData["MensajePassword"] != null)
+            {
+                <div class="alert alert-success">@TempData["MensajePassword"]</div>
+            }
+            @if (TempData["ErrorPassword"] != null)
+            {
+                <div class="alert alert-danger">@TempData["ErrorPassword"]</div>
+            }
+
+            <form asp-controller="Perfil" asp-action="CambiarPassword" method="post">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="de-label-mini">Contraseña actual</label>
+                        <div class="pass-wrapper">
+                            <input type="password" name="claveActual" id="claveActual" class="form-control" required />
+                            <i class="bi bi-eye toggle-pass" onclick="togglePass('claveActual', this)"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="de-label-mini">Nueva contraseña</label>
+                        <div class="pass-wrapper">
+                            <input type="password" name="claveNueva" id="claveNueva" class="form-control" required minlength="6" />
+                            <i class="bi bi-eye toggle-pass" onclick="togglePass('claveNueva', this)"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="de-label-mini">Confirmar nueva contraseña</label>
+                        <div class="pass-wrapper">
+                            <input type="password" name="confirmarClave" id="confirmarClave" class="form-control" required minlength="6" />
+                            <i class="bi bi-eye toggle-pass" onclick="togglePass('confirmarClave', this)"></i>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-de-outline mt-3">
+                    <i class="bi bi-key"></i> Cambiar contraseña
+                </button>
+            </form>
+        </div>
+    </div>
+    @section Scripts {
+        <script>
+            function togglePass(inputId, icono) {
+                const input = document.getElementById(inputId);
+                const esPassword = input.type === 'password';
+                input.type = esPassword ? 'text' : 'password';
+                icono.classList.toggle('bi-eye');
+                icono.classList.toggle('bi-eye-slash');
+            }
+        </script>
+    }
+</section>

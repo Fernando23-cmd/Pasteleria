@@ -1,0 +1,52 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.Pedido>
+
+@{
+    ViewData["Title"] = "Mis Pedidos";
+    Layout = "_Layout";
+}
+
+<section class="de-section">
+    <div class="container" style="max-width:800px;">
+        <h2 class="mb-2" style="color:var(--marron); font-weight:700;">
+            <i class="bi bi-receipt"></i> Mis pedidos
+        </h2>
+        <div class="de-subnav mb-4">
+            <a asp-controller="Perfil" asp-action="Index" class="de-link-mini"><i class="bi bi-person-circle"></i> Mi perfil</a>
+            <span class="sep">·</span>
+            <a asp-controller="Perfil" asp-action="MisMensajes" class="de-link-mini"><i class="bi bi-envelope"></i> Mis mensajes</a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-receipt" style="font-size:3rem; color:var(--rosado);"></i>
+                <p class="text-muted mt-3">Todavía no tienes pedidos.</p>
+                <a asp-controller="Producto" asp-action="Index" class="btn btn-de-primary mt-2">Ver catálogo</a>
+            </div>
+        }
+        else
+        {
+            foreach (var p in Model.OrderByDescending(x => x.FechaPedido))
+            {
+                <div class="de-pedido-row">
+                    <div>
+                        <strong>Pedido #@p.IdPedido</strong>
+                        <div class="de-pedido-meta">
+                            @p.FechaPedido.ToString("dd/MM/yyyy HH:mm") · @p.MetodoPago?.ToUpper()
+                        </div>
+                    </div>
+
+                    <span class="de-estado-badge de-estado-@p.Estado.ToLower().Replace("ó", "o")">
+                        @p.Estado.ToUpper()
+                    </span>
+
+                    <span class="de-pedido-total">S/ @p.Total.ToString("0.00")</span>
+
+                    <a asp-controller="Checkout" asp-action="Comprobante" asp-route-id="@p.IdPedido" class="de-link-mini">
+                        <i class="bi bi-file-earmark-text"></i> Comprobante
+                    </a>
+                </div>
+            }
+        }
+    </div>
+</section>

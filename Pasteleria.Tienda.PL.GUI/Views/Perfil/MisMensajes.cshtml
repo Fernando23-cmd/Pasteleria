@@ -1,0 +1,57 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.MensajeContacto>
+
+@{
+    ViewData["Title"] = "Mis Mensajes";
+    Layout = "_Layout";
+}
+
+<section class="de-section">
+    <div class="container" style="max-width:750px;">
+        <h2 class="mb-2" style="color:var(--marron); font-weight:700;">
+            <i class="bi bi-envelope"></i> Mis mensajes
+        </h2>
+        <div class="de-subnav mb-4">
+            <a asp-controller="Perfil" asp-action="Index" class="de-link-mini"><i class="bi bi-person-circle"></i> Mi perfil</a>
+            <span class="sep">·</span>
+            <a asp-controller="Checkout" asp-action="MisPedidos" class="de-link-mini"><i class="bi bi-receipt"></i> Mis pedidos</a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-envelope" style="font-size:3rem; color:var(--rosado);"></i>
+                <p class="text-muted mt-3">Todavía no has enviado ningún mensaje.</p>
+                <a asp-controller="Home" asp-action="Contacto" class="btn btn-de-primary mt-2">Escribir un mensaje</a>
+            </div>
+        }
+        else
+        {
+            foreach (var m in Model)
+            {
+                <div class="de-checkout-card mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        @if (!string.IsNullOrEmpty(m.Asunto))
+                        {
+                            <strong style="color:var(--marron);">@m.Asunto</strong>
+                        }
+                        <span class="text-muted" style="font-size:.8rem;">@m.FechaEnvio.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                    <p class="text-muted mt-2 mb-2">@m.Mensaje</p>
+
+                    @if (!string.IsNullOrEmpty(m.Respuesta))
+                    {
+                        <div class="mensaje-respuesta-usuario">
+                            <strong><i class="bi bi-shop"></i> Respuesta de Dulce Encanto</strong>
+                            <span class="text-muted" style="font-size:.78rem;"> · @m.FechaRespuesta?.ToString("dd/MM/yyyy HH:mm")</span>
+                            <p class="mb-0">@m.Respuesta</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="de-estado-badge de-estado-pendiente">EN ESPERA DE RESPUESTA</span>
+                    }
+                </div>
+            }
+        }
+    </div>
+</section>

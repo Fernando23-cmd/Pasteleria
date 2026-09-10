@@ -1,0 +1,103 @@
+﻿@{
+    Layout = "_AdminLayout";
+    var etiquetas = (List<string>)ViewBag.EtiquetasDias;
+    var valores = (List<int>)ViewBag.ValoresDias;
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icono bg-marron"><i class="bi bi-people"></i></div>
+            <div>
+                <h3>@ViewBag.TotalUsuarios</h3>
+                <span>Usuarios registrados</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icono bg-rosado"><i class="bi bi-basket3"></i></div>
+            <div>
+                <h3>@ViewBag.ProductosActivos</h3>
+                <span>Productos activos</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icono bg-verde"><i class="bi bi-cash-coin"></i></div>
+            <div>
+                <h3>S/ @(((decimal)ViewBag.VentasTotales).ToString("0.00"))</h3>
+                <span>Ventas totales</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icono bg-azul"><i class="bi bi-hourglass-split"></i></div>
+            <div>
+                <h3>@ViewBag.PedidosPendientes</h3>
+                <span>Pedidos pendientes</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="admin-panel">
+            <h6>Actividad reciente</h6>
+            <canvas id="graficoActividad" height="90"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="admin-panel">
+            <h6>Accesos rápidos</h6>
+            <div class="acceso-rapido">
+                <span>Gestionar usuarios</span>
+                <a asp-action="Usuarios" class="btn-de-mini bg-rosado">Ver</a>
+            </div>
+            <div class="acceso-rapido">
+                <span>Gestionar productos</span>
+                <a asp-action="Productos" class="btn-de-mini bg-marron">Ver</a>
+            </div>
+            <div class="acceso-rapido">
+                <span>Ver ventas</span>
+                <a asp-action="Ventas" class="btn-de-mini bg-rosado">Ver</a>
+            </div>
+            <div class="acceso-rapido">
+                <span>Ver la tienda</span>
+                <a asp-controller="Home" asp-action="Index" class="btn-de-mini bg-marron">Ir</a>
+            </div>
+            <div class="acceso-rapido">
+                <span>Cerrar sesión</span>
+                <a asp-controller="Login" asp-action="Logout" class="btn-de-mini bg-verde">Salir</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        const ctx = document.getElementById('graficoActividad');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(etiquetas)),
+                datasets: [{
+                    label: 'Pedidos',
+                    data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(valores)),
+                    borderColor: '#F25A62',
+                    backgroundColor: 'rgba(249,145,185,.25)',
+                    fill: true,
+                    tension: .4
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+        });
+    </script>
+}

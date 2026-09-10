@@ -1,0 +1,88 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.MensajeContacto>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div>
+                <span>Mensajes recibidos</span>
+                <h3>@Model.Count</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div>
+                <span>Sin leer</span>
+                <h3>@ViewBag.NoLeidos</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-panel">
+    @if (!Model.Any())
+    {
+        <p class="text-muted mb-0">Todavía no has recibido mensajes.</p>
+    }
+    else
+    {
+        foreach (var m in Model)
+        {
+            <div class="mensaje-card @(m.Leido ? "" : "no-leido")">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <strong>@m.Nombre</strong>
+                        <span class="text-muted"> · @m.Correo</span>
+                        @if (!m.Leido)
+                        {
+                            <span class="badge-estado badge-inactivo ms-2">NUEVO</span>
+                        }
+                    </div>
+                    <span class="text-muted" style="font-size:.8rem;">@m.FechaEnvio.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+
+                @if (!string.IsNullOrEmpty(m.Asunto))
+                {
+                    <div class="mensaje-asunto">@m.Asunto</div>
+                }
+
+                <p class="mensaje-texto">@m.Mensaje</p>
+
+                @if (!m.Leido)
+                {
+                    <form asp-action="MarcarLeido" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@m.IdMensaje" />
+                        <button type="submit" class="btn-de-mini bg-verde">
+                            <i class="bi bi-check2"></i> Marcar como leído
+                        </button>
+                    </form>
+                }
+
+                @if (!string.IsNullOrEmpty(m.Respuesta))
+                {
+                    <div class="mensaje-respuesta">
+                        <strong><i class="bi bi-reply-fill"></i> Tu respuesta</strong>
+                        <span class="text-muted" style="font-size:.78rem;"> · @m.FechaRespuesta?.ToString("dd/MM/yyyy HH:mm")</span>
+                        <p class="mb-0">@m.Respuesta</p>
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="ResponderMensaje" method="post" class="mt-2">
+                        <input type="hidden" name="id" value="@m.IdMensaje" />
+                        <div class="input-group">
+                            <input type="text" name="respuesta" class="form-control form-control-sm" placeholder="Escribe tu respuesta..." required />
+                            <button type="submit" class="btn-de-mini bg-rosado">
+                                <i class="bi bi-send"></i> Responder
+                            </button>
+                        </div>
+                    </form>
+                }
+            </div>
+        }
+    }
+</div>

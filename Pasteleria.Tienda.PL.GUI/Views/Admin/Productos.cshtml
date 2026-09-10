@@ -1,0 +1,71 @@
+﻿@model List<Pasteleria.Tienda.Domain.BL.BE.Entities.Producto>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a asp-action="CrearProducto" class="btn-de-mini bg-rosado" style="padding:10px 22px; font-size:.9rem;">
+        <i class="bi bi-plus-lg"></i> Nuevo producto
+    </a>
+</div>
+
+<div class="admin-panel">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td><img src="~/@p.ImagenUrl" class="admin-thumb" alt="@p.Nombre" /></td>
+                    <td>@p.Nombre</td>
+                    <td>@p.Categoria</td>
+                    <td>S/ @p.Precio.ToString("0.00")</td>
+                    <td>@p.Stock</td>
+                    <td><span class="badge-estado @(p.Estado ? "badge-activo" : "badge-inactivo")">@(p.Estado ? "Activo" : "Inactivo")</span></td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a asp-action="EditarProducto" asp-route-id="@p.IdProducto" class="btn-accion editar">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                            @if (p.Estado)
+                            {
+                                <form asp-action="DesactivarProducto" method="post" onsubmit="return confirm('¿Seguro que quieres desactivar este producto?');">
+                                    <input type="hidden" name="id" value="@p.IdProducto" />
+                                    <button type="submit" class="btn-accion eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-action="ActivarProducto" method="post" onsubmit="return confirm('¿Reactivar este producto?');">
+                                    <input type="hidden" name="id" value="@p.IdProducto" />
+                                    <button type="submit" class="btn-accion activar">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

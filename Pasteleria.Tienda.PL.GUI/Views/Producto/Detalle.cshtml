@@ -1,0 +1,181 @@
+﻿@model Pasteleria.Tienda.Domain.BL.BE.Entities.Producto
+@using Pasteleria.Tienda.Domain.BL.BE.Entities
+
+@{
+    ViewData["Title"] = Model.Nombre;
+    Layout = "_Layout";
+    var variantes = (List<ProductoVariante>)ViewBag.Variantes;
+    var relacionados = (List<Producto>)ViewBag.Relacionados;
+}
+
+<section class="de-section">
+    <div class="container">
+        <nav class="de-breadcrumb mb-4">
+            <a asp-controller="Home" asp-action="Index">Inicio</a> /
+            <a asp-controller="Producto" asp-action="Index" asp-route-categoria="@Model.Categoria">@Model.Categoria</a> /
+            <span>@Model.Nombre</span>
+        </nav>
+
+        <div class="row g-5">
+            <!-- IMAGEN -->
+            <div class="col-lg-6">
+                <img id="imgPrincipal" src="~/@Model.ImagenUrl" class="de-detalle-img" alt="@Model.Nombre" />
+            </div>
+
+            <!-- INFO -->
+            <div class="col-lg-6">
+                <span class="de-detalle-categoria">@Model.Categoria</span>
+                <h2 class="de-detalle-nombre">@Model.Nombre</h2>
+
+                <div class="d-flex align-items-center gap-2 mb-3" id="bloquePrecio">
+                    @if (!variantes.Any())
+                    {
+                        if (Model.TieneOferta)
+                        {
+                            <span class="de-detalle-precio-tachado">S/ @Model.Precio.ToString("0.00")</span>
+                            <span class="de-detalle-precio">S/ @Model.PrecioFinal.ToString("0.00")</span>
+                        }
+                        else
+                        {
+                            <span class="de-detalle-precio">S/ @Model.Precio.ToString("0.00")</span>
+                        }
+                    }
+                </div>
+
+                <p class="text-muted mb-4">@Model.Descripcion</p>
+
+                @if (variantes.Any())
+                {
+                    <div class="mb-4">
+                        <label class="de-detalle-label">Presentación</label>
+                        <div class="de-variantes" id="grupoVariantes">
+                            @foreach (var v in variantes)
+                            {
+                                <button type="button"
+                                        class="de-variante-btn @(v.EsPredeterminada ? "activo" : "")"
+                                        data-id="@v.IdVariante"
+                                        data-precio="@v.Precio.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                                        data-stock="@v.Stock"
+                                        data-imagen="@Url.Content("~/" + (v.ImagenUrl ?? Model.ImagenUrl))">
+                                    @v.NombrePresentacion
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="mb-4">
+                    <label class="de-detalle-label">Cantidad</label>
+                    <div class="de-cantidad">
+                        <button type="button" id="btnMenos">-</button>
+                        <input type="number" id="inputCantidad" value="1" min="1" readonly />
+                        <button type="button" id="btnMas">+</button>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <button class="btn btn-de-outline flex-fill" id="btnAgregarCarrito">
+                        <i class="bi bi-basket3"></i> Agregar al carrito
+                    </button>
+                    <button class="btn btn-de-primary flex-fill" id="btnComprarAhora">
+                        Comprar ahora
+                    </button>
+                </div>
+
+                <div class="de-detalle-beneficios mt-4">
+                    <p><i class="bi bi-truck"></i> Entrega el mismo día en pedidos antes de las 2pm</p>
+                    <p><i class="bi bi-arrow-repeat"></i> Cambios dentro de las 2 horas de recibido</p>
+                    <p><i class="bi bi-shield-check"></i> Ingredientes frescos garantizados</p>
+                </div>
+            </div>
+        </div>
+
+        @if (relacionados.Any())
+        {
+            <div class="mt-5 pt-5 border-top">
+                <h4 class="mb-4" style="color:var(--marron); font-weight:700;">También te puede interesar</h4>
+                <div class="row g-4">
+                    @foreach (var r in relacionados)
+                    {
+                        <div class="col-md-3 col-sm-6">
+                            <div class="de-product-card">
+                                <a asp-action="Detalle" asp-route-id="@r.IdProducto">
+                                    <img src="~/@r.ImagenUrl" alt="@r.Nombre" />
+                                </a>
+                                <div class="cuerpo">
+                                    <h6><a asp-action="Detalle" asp-route-id="@r.IdProducto">@r.Nombre</a></h6>
+                                    <span class="precio">S/ @r.PrecioFinal.ToString("0.00")</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            const btnMenos = document.getElementById('btnMenos');
+            const btnMas = document.getElementById('btnMas');
+            const inputCantidad = document.getElementById('inputCantidad');
+            const variantesBtns = document.querySelectorAll('.de-variante-btn');
+            const imgPrincipal = document.getElementById('imgPrincipal');
+            const bloquePrecio = document.getElementById('bloquePrecio');
+
+            let varianteSeleccionada = null;
+
+            btnMenos.addEventListener('click', () => {
+                let val = parseInt(inputCantidad.value);
+                if (val > 1) inputCantidad.value = val - 1;
+            });
+
+            btnMas.addEventListener('click', () => {
+                inputCantidad.value = parseInt(inputCantidad.value) + 1;
+            });
+
+            variantesBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    variantesBtns.forEach(b => b.classList.remove('activo'));
+                    btn.classList.add('activo');
+
+                    varianteSeleccionada = {
+                        id: btn.dataset.id,
+                        precio: btn.dataset.precio,
+                        stock: btn.dataset.stock
+                    };
+
+                    bloquePrecio.innerHTML = '<span class="de-detalle-precio">S/ ' + btn.dataset.precio + '</span>';
+
+                    if (btn.dataset.imagen) {
+                        imgPrincipal.src = btn.dataset.imagen;
+                    }
+                });
+            });
+
+            // Selecciona la variante predeterminada al cargar, si existe
+            const predeterminada = document.querySelector('.de-variante-btn.activo');
+            if (predeterminada) predeterminada.click();
+
+            function agregarAlCarrito(irAlCheckout) {
+                const form = new URLSearchParams();
+                form.append('idProducto', '@Model.IdProducto');
+                form.append('idVariante', varianteSeleccionada ? varianteSeleccionada.id : '');
+                form.append('cantidad', inputCantidad.value);
+
+                fetch('/Carrito/Agregar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: form.toString()
+                }).then(() => {
+                    window.location.href = irAlCheckout ? '/Checkout' : '/Carrito';
+                });
+            }
+
+            document.getElementById('btnAgregarCarrito').addEventListener('click', () => agregarAlCarrito(false));
+            document.getElementById('btnComprarAhora').addEventListener('click', () => agregarAlCarrito(true));
+        })();
+    </script>
+}
